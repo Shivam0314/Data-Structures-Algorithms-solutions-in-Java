@@ -1,11 +1,11 @@
 package FastAndSlowPointers;
 
-class Node{
+class Node {
 
     int data;
     Node next;
 
-    Node(int data){
+    Node(int data) {
         this.data = data;
         this.next = null;
     }
@@ -14,9 +14,7 @@ class Node{
 
 public class LinkedListCycle {
 
-
     public static void main(String[] args) {
-
 
         Node n1 = new Node(10);
         Node n2 = new Node(20);
@@ -29,32 +27,29 @@ public class LinkedListCycle {
         n4.next = n2;
 
         System.out.println("Output : " + hasCycle(n1));
-        
 
     }
 
+    public static boolean hasCycle(Node head) {
 
-    public static boolean hasCycle(Node head){
-
-        if(head == null || head.next == null){
+        if (head == null || head.next == null) {
             return false;
         }
 
         Node slow = head;
         Node fast = head;
 
-        while(fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
 
-            if(slow == fast){
+            if (slow == fast) {
                 return true;
             }
         }
 
-
         return false;
 
     }
-    
+
 }
