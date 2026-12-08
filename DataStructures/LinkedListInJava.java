@@ -37,6 +37,11 @@ public class LinkedListInJava {
         System.out.println("\n\n=== Added node at the end of the LinkedList === ");
         printLinkedList(head);
 
+
+        head = insertNodeInMiddle(head, 55, 5);
+        System.out.println("\n\n=== Added node in the middle of the LinkedList === ");
+        printLinkedList(head);
+
     }
 
     // Traverse LinkedList
