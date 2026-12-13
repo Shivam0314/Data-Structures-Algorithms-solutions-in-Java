@@ -1,4 +1,3 @@
-package KadaneAlgorithm;
 
 public class MaximumSubarray {
 

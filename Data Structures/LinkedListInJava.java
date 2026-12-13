@@ -1,5 +1,3 @@
-package DataStructures;
-
 class Node {
     int data;
     Node next;

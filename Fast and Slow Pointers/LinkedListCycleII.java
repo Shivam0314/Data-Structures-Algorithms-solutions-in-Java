@@ -1,5 +1,3 @@
-package FastAndSlowPointers;
-
 class Node {
     int data;
     Node next;
@@ -10,7 +8,7 @@ class Node {
     }
 }
 
-public class MiddleOfTheLinkedList {
+public class LinkedListCycleII {
 
     public static void main(String[] args) {
 
@@ -28,30 +26,36 @@ public class MiddleOfTheLinkedList {
         n4.next = n5;
         n5.next = n6;
         n6.next = n7;
+        n7.next = n3;
 
-        // System.out.println("Output : " + middleNode(n1).data);
-
-        Node currNode = middleNode(n1);
-
-        while (currNode != null) {
-            System.out.print(currNode.data + " ");
-            currNode = currNode.next;
-        }
+        System.out.println("Output : " + detectCycle(n1).data);
 
     }
 
-    public static Node middleNode(Node head) {
+    public static Node detectCycle(Node head) {
 
         Node slow = head;
         Node fast = head;
 
         while (fast != null && fast.next != null) {
+
             slow = slow.next;
             fast = fast.next.next;
 
+            if (slow == fast) {
+                slow = head;
+
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+
+                return slow;
+            }
         }
 
-        return slow;
+        return null;
+
     }
 
 }

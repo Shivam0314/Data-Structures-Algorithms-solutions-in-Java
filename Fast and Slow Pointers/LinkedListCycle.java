@@ -1,5 +1,3 @@
-package FastAndSlowPointers;
-
 class Node {
 
     int data;

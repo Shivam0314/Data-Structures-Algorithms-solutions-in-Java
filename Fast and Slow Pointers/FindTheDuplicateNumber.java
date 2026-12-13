@@ -1,5 +1,3 @@
-package FastAndSlowPointers;
-
 public class FindTheDuplicateNumber {
 
 
